@@ -21,3 +21,12 @@ Using weighted nonlinear regression (`scipy.optimize.curve_fit`) on `Michaelis-M
 
 ## How to Run It
 Open `enzyme_kinetics_analyzer.ipynb` in Google Colab, upload `Michaelis-Menten output.csv`, and run each cell from top to bottom.
+
+## Phase 2: Automated Initial Rate Extraction
+Expanded the notebook to process raw time-course data (`Example data file for ICEKAT.csv`, 0–600 s at 8 s intervals) rather than starting from pre-computed rates.
+
+- **Method:** Extracted initial velocities from the 0–60 s linear window using `scipy.stats.linregress`, then passed the rates and standard errors into a weighted Michaelis-Menten nonlinear fit.
+- **Fitted Parameters:** Vmax = 1.054886e-03 ± 4.67e-05 | Km = 16.43 ± 1.82 µM (consistent with Phase 1).
+- **Data Quality Insight:** The 5 µM run had a lower linearity (**R² = 0.7838**) than 10–250 µM (**R² = 0.95–0.99**). Low substrate concentrations deplete more quickly within a fixed 60-second window and have a lower signal-to-noise ratio. Weighting the nonlinear regression by standard error accounts for this variance rather than letting the noisier point skew the curve.
+
+![Phase 2 Raw Progress Curves and Michaelis-Menten Fit](phase2_icekat_pipeline.png)
